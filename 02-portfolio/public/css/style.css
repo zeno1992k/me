@@ -1,0 +1,110 @@
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css");
+
+/* 공통 디자인 값 */
+:root {
+  --font-ui: "Pretendard Variable", system-ui, sans-serif;
+  --color-bg: #080d16;
+  --color-surface: #111b2b;
+  --color-text: #edf3fa;
+  --color-accent: #86d9f5;
+  --color-border: #33445a;
+  --content-width: 1120px;
+  --page-gutter: clamp(24px, 5vw, 48px);
+}
+
+/* 두 화면이 공유하는 기본 스타일 */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-ui);
+  line-height: 1.65;
+}
+
+main {
+  width: min(100%, var(--content-width));
+  margin-inline: auto;
+  padding: 48px var(--page-gutter);
+}
+
+h1 {
+  margin: 0 0 24px;
+  font-size: clamp(2.5rem, 6vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+a {
+  color: var(--color-accent);
+  text-underline-offset: 4px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+/* 대문과 지구본 */
+.gate {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 18% 24%, #fff 1px, transparent 2px),
+    radial-gradient(circle at 78% 34%, #c7d6eb 1px, transparent 2px),
+    radial-gradient(circle at 62% 76%, #fff 1px, transparent 2px),
+    radial-gradient(ellipse at 50% 70%, #182737, var(--color-bg) 70%);
+}
+
+.gate-content {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  padding-block: 24px;
+}
+
+#globe {
+  display: block;
+  width: min(100%, 420px);
+  height: auto;
+}
+
+#enter-portfolio {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  min-height: 48px;
+  padding: 0 16px 0 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+#enter-portfolio span {
+  padding-left: 12px;
+  border-left: 1px solid var(--color-border);
+  color: var(--color-accent);
+}
+
+#enter-portfolio:hover {
+  border-color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #enter-portfolio span {
+    transition: transform 180ms ease;
+  }
+
+  #enter-portfolio:hover span {
+    transform: translateX(3px);
+  }
+}
